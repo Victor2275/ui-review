@@ -7,5 +7,6 @@
     "url": "https://github.com/Victor2275"
   },
   "repository": "https://github.com/Victor2275/ui-review",
+  "license": "MIT",
   "keywords": ["ui", "ux", "design-review", "audit", "playwright", "multi-agent"]
 }
