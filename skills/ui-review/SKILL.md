@@ -76,7 +76,7 @@ did.
   proposals-v2.md  check-2/<persona>.md
   proposals-v3.md  check-3/<persona>.md
   REPORT.md
-  page/index.html  page/img/…      (the published report page)
+  page/index.html  page/app.html  page/img/…      (the published report page and its prototype)
 ```
 
 A `--light` run has no `provocations.md` and stops at `check-1/`. Save every reviewer reply **verbatim** to its file as
@@ -84,7 +84,7 @@ soon as it arrives, then work from the files.
 
 Templates and formats: `references/formats.md`, `references/modes.md`, `references/personas-template.md`,
 `references/screens-format.md`, `references/brief-template.md`, `references/rules-template.md`,
-`references/report-template.md`, `references/report-page.md`. Scripts: `scripts/capture.mjs` (the screenshot set),
+`references/report-template.md`, `references/report-page.md`, `references/prototype.md`. Scripts: `scripts/capture.mjs` (the screenshot set),
 `scripts/reset-newcomer.js` (a fresh device in the MCP browser).
 
 ---
@@ -302,16 +302,21 @@ and shares.
    says what the reviewers concluded and why; it doesn't argue for your own preferences. Include the **AI tells**
    section: the verdict, the verified tells by strength with their fixes, which fixes became proposals, and the
    hand-made list.
-2. Build the page from `references/report-page.md`: the plan with before/after pairs, diagrams of how the review ran
+2. Build the **prototype** from `references/prototype.md`: `page/app.html`, a clickable, scrollable mock of the app
+   with the plan applied (every changed screen and the navigation between them, the interactions the plan is about,
+   a Before / After switch on every screen and pins that explain each change). The reader uses the plan here, so build
+   it before the page and give it real care.
+3. Build the page from `references/report-page.md`: the plan with before/after pairs, diagrams of how the review ran
    and where the findings sit, the walkers' journeys, the verdicts, and the screenshots that prove each point.
-3. Serve it locally and open it in the Playwright browser at 375×812 and at 1280×800 (`report-page.md`, *Publishing*).
-   Fix what's broken, publish it, and put the link at the top of `REPORT.md`.
+4. Serve it locally and check the page and the prototype in the Playwright browser at 375×812 and at 1280×800
+   (`report-page.md`, *Publishing*, and `prototype.md`, *Check it*). Fix what's broken, publish the folder, and put the
+   link at the top of `REPORT.md`.
 
 ## 8. Close
 
 - Stop the background tasks you started (the app, the page server). Leave the captures in place.
 - Reply to the user with:
-  - the report page's link first, then the path to `REPORT.md`;
+  - the report page's link first, saying it opens on a clickable mock of the fixed app, then the path to `REPORT.md`;
   - the mode it ran in;
   - the top five plan items, one line each (`--light`: the top five small fixes, then every major flaw in one line
     each; `--extreme`: the chosen direction in two sentences, then its first five changes);

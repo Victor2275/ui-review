@@ -1,7 +1,8 @@
 # ui-review
 
 A Claude Code plugin that audits a web app's interface with a panel of AI reviewers and ends with a report page you
-can share: diagrams of what was found, the screenshots that prove it, and before/after mocks of the changes.
+can share: a clickable mock of the app with the fixes applied, diagrams of what was found, the screenshots that
+prove it, and before/after pairs of the changes.
 
 ```
 /ui-review                      a ranked plan of changes, within your project's rules
@@ -52,7 +53,9 @@ reload once). If your project has no Playwright, it installs one under `~/.cache
 5. **Checking rounds.** Proposals go back to every reviewer for a verdict (adopt, amend, reject) and are revised
    between rounds. The standard review runs three rounds and ranks the plan by Borda count over each reviewer's
    top 10.
-6. **The report page.** A published page (or a local folder if your setup can't publish) with how the review ran,
+6. **The report page.** A published page (or a local folder if your setup can't publish). It opens on a **clickable
+   mock of the fixed app**: tap through the changed screens, scroll each one, try the changed interactions, flip any
+   screen to Before to see today's version, and turn on pins that explain each change. Below it: how the review ran,
    where the problems are, each newcomer's walk scored for confusion step by step, the plan as before/after pairs,
    the verdicts, the AI tells with their fixes, and the keep list. A markdown record sits next to it.
 
@@ -82,7 +85,7 @@ It never changes your app's code, and it never runs against production.
 agents/           the seven reviewers (uir-*)
 skills/ui-review/
   SKILL.md        the session's instructions
-  references/     formats, modes, templates, the report page spec, the screens.json format
+  references/     formats, modes, templates, the report page and prototype specs, the screens.json format
   scripts/        capture.mjs (the screenshot set), lib.mjs and its tests, reset-newcomer.js
 ```
 
