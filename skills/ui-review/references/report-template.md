@@ -69,6 +69,16 @@ tie, never broken by guesswork. At most 20 proposals. Rule-breaking proposals ar
 | P-ID | Breaks | What the break buys | Reviewer support (round 3) | Origin |
 |---|---|---|---|---|
 
+## AI tells
+*From the AI Checker, prompted once and verified by the session. Verdict: {READS AS HAND-MADE | SOME TELLS | READS AS
+AI-MADE}.*
+
+| AI-ID | Category | Tell | Strength | Evidence | Fix | Became |
+|---|---|---|---|---|---|---|
+*"Became" is the P-ID the fix turned into, or "—".*
+
+**What reads as hand-made:** {the checker's list, one line each: build on these.}
+
 ## Keep list
 *What the Keeper established must survive, and which proposals were amended to protect it.*
 

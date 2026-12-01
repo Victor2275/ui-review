@@ -13,6 +13,7 @@ reports by ID and by column. A report that drifts from the format gets sent back
 | Scale User | `SU-` | SU-1 |
 | Keeper (keep items) | `K-` | K-3 |
 | Provocateur | `X-` | X-12 |
+| AI Checker | `AI-` | AI-3 |
 | Session ledger (merged findings) | `F-` | F-08 |
 | Session proposals | `P-` | P-05 |
 
@@ -68,6 +69,29 @@ Anything the shots or the walk couldn't show you.
 | ID | Screen | What works | Why it works (for whom, when) | Fragile because | Evidence |
 ```
 
+## AI Checker report (one round only)
+
+```
+# AI Checker
+
+## Headline
+3–5 sentences, ending with one verdict: `READS AS HAND-MADE`, `SOME TELLS` or `READS AS AI-MADE`.
+
+## Tells                    (at most 25, strongest first)
+| ID | Category | Tell | Screens | Evidence | Strength | Why it reads as AI | Fix | Label |
+- Category: look, copy, content, structure or code.
+- Evidence: a capture filename, quoted copy from a `__text.txt`, or `file:line` for a code tell.
+- Strength: `strong` (anyone would say "AI made this" on sight), `moderate` (a designer would notice), `faint`
+  (only adds up with the others).
+- Fix: what it becomes, concretely.
+- Label: `WITHIN RULES`, or `RULE-BREAK: R<n> — <what the fix buys>` when a rule requires the tell.
+
+## What reads as hand-made
+| Screen | What | Why it's clearly deliberate | Evidence |
+
+## What I could not judge
+```
+
 ## Provocation report (Provocateur)
 
 ```
@@ -92,6 +116,7 @@ In an `--extreme` run, add two or three directions after the table:
 - Answers: the F-IDs it fixes, and any blocker it leaves open.
 - Breaks: R-numbers, or WITHIN RULES.
 - What it gives up: the keep items it loses.
+- AI tells: which of the verified `strong` and `moderate` tells it removes, and which it keeps.
 ```
 
 ---

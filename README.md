@@ -35,7 +35,7 @@ reload once). If your project has no Playwright, it installs one under `~/.cache
 2. **Capture.** Every screen at phone and desktop width, in light and dark where it matters. Each shot comes with
    its visible text and the facts that stop a picture being misread: failed requests, console errors, broken images
    and sideways overflow. The session checks the shots before any reviewer sees them.
-3. **Findings.** Six reviewers on Sonnet:
+3. **Findings.** Seven reviewers on Sonnet:
 
    | Reviewer | Who | Sees the app |
    |---|---|---|
@@ -45,6 +45,7 @@ reload once). If your project has no Playwright, it installs one under `~/.cache
    | Scale User | Months in, lots of data; owns navigation | Screenshots, plus live checks |
    | Keeper | Defends what already works | Every screenshot |
    | Provocateur | Radical fixes, may break your rules, always labelled | The verified findings |
+   | AI Checker | Prompted once: the tells that the product was made by AI, and how to fix each | Every screenshot, the copy, the source |
 
 4. **Verification.** The session checks every finding against the screenshot, the live app or the source. Capture
    glitches are thrown out, with the reason.
@@ -53,15 +54,15 @@ reload once). If your project has no Playwright, it installs one under `~/.cache
    top 10.
 6. **The report page.** A published page (or a local folder if your setup can't publish) with how the review ran,
    where the problems are, each newcomer's walk scored for confusion step by step, the plan as before/after pairs,
-   the verdicts, and the keep list. A markdown record sits next to it.
+   the verdicts, the AI tells with their fixes, and the keep list. A markdown record sits next to it.
 
 | | `--light` | standard | `--extreme` |
 |---|---|---|---|
 | Asks for | Small fixes, major flaws named | A ranked plan within the rules | A full UI overhaul |
-| Reviewers | 3 | 6 | 6 |
+| Reviewers | 4 | 7 | 7 |
 | Checking rounds | 1 | 3 | 3, the first choosing between 2–3 whole directions |
 | Your project's rules | A fix that breaks one is out | A break waits for your ruling | Breaks go in the plan, labelled |
-| Agent turns | about 8 | about 24 | about 28 |
+| Agent turns | about 9 | about 25 | about 29 |
 
 A standard or extreme run is big: many agent turns, a lot of them reading images. Use `--light` for a quick pass.
 
@@ -78,7 +79,7 @@ It never changes your app's code, and it never runs against production.
 
 ```
 .claude-plugin/   plugin.json, marketplace.json
-agents/           the six reviewers (uir-*)
+agents/           the seven reviewers (uir-*)
 skills/ui-review/
   SKILL.md        the session's instructions
   references/     formats, modes, templates, the report page spec, the screens.json format

@@ -13,7 +13,7 @@ quick pass, not a plan. It changes no screen's structure.
 
 ### Cast and rounds
 - **Reviewers:** Newcomer (live walk, then also the `side-door__` shots), Scale User (also the `power-user__`
-  shots), Keeper. No Side Door walk, no Power User, no Provocateur.
+  shots), Keeper, AI Checker. No Side Door walk, no Power User, no Provocateur.
 - **Rounds:** findings → verification → one checking round. No provocations, no top-10 lists.
 
 ### What counts as a small fix
@@ -39,6 +39,9 @@ findings that share one cause into a single flaw.
 4. A small fix goes into the list when every owner of the findings it addresses says ADOPT, or AMEND with an amendment
    you can apply without changing its size, and no `HARMS K-n` is left unmitigated. An amendment that makes a fix
    bigger than S turns it into a major flaw.
+
+A verified AI tell whose fix is small may join the list as a proposal (`Origin: AI-n`). A `strong` tell whose fix
+isn't small is listed with the major flaws.
 
 ### Ranking and caps
 Rank the small fixes by highest severity addressed, then by mean score, then by how many findings each one fixes. Show
@@ -73,6 +76,8 @@ All six. Tell each one in its task that this is an overhaul review: the question
 should this interface be".
 
 ### Directions round (replaces the plain provocation round)
+Give the Provocateur `ai-tells.md` along with the ledger. Every direction says which verified `strong` and `moderate`
+AI tells it removes.
 The Provocateur returns its ideas as usual (10–20, labelled), plus **two or three directions**: complete alternative
 interfaces, in the *Directions* format in `formats.md`. The session may add one direction of its own, built from the
 strongest findings, if the Provocateur's directions all ignore a blocker cluster. At most four directions.

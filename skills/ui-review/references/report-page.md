@@ -75,9 +75,13 @@ Sections marked *(standard)*, *(light)* or *(extreme)* appear only in that mode.
 10. **Needs your ruling** *(standard)*: one card per surviving rule break: the rule, what the break buys, the round-3
     support, and its mock if it's visual (at most 3 mocks, in their own clearly labelled section).
 11. **What the overhaul gives up** *(extreme)*: the table from `REPORT.md`, with the keep items' screenshots.
-12. **Keep list:** each keep item with a small screenshot and the proposal that protects it.
-13. **Excluded findings, dropped proposals, open questions:** compact tables, from `REPORT.md`.
-14. **Files:** the run folder's path and what's in it.
+12. **AI tells:** the verdict as a badge, then one card per `strong` or `moderate` tell: its screenshot crop (or the
+    code excerpt for a code tell), the quoted copy where it's a copy tell, why it reads as AI, and the fix. Up to
+    three `strong` visual tells get a small after mock. `faint` tells are a compact list. End with the hand-made
+    list, each item with a thumbnail.
+13. **Keep list:** each keep item with a small screenshot and the proposal that protects it.
+14. **Excluded findings, dropped proposals, open questions:** compact tables, from `REPORT.md`.
+15. **Files:** the run folder's path and what's in it.
 
 ## Publishing
 

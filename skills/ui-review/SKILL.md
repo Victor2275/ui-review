@@ -29,17 +29,17 @@ paths.
 | | `--light` | standard | `--extreme` |
 |---|---|---|---|
 | Asks for | Small fixes to make now, and the major flaws named | A ranked plan of changes within the rules | A full UI overhaul |
-| Reviewers | Newcomer, Scale User, Keeper | All six | All six |
+| Reviewers | Newcomer, Scale User, Keeper, AI Checker | All seven | All seven |
 | Rounds | findings → verify → 1 checking round | findings → verify → provocations → 3 checking rounds | findings → verify → directions → 3 checking rounds |
 | Project rules | Gate: a proposal that breaks one is out | Gate: a break goes to "Needs your ruling" | Describe only: breaks enter the plan, labelled |
-| Agent turns | about 8 | about 24 | about 28 |
+| Agent turns | about 9 | about 25 | about 29 |
 
 The details for each mode are in `references/modes.md`. Read it before step 3 when a flag is set. Where this file
 and `modes.md` disagree for a flagged run, `modes.md` wins.
 
 ## The cast
 
-Six agents ship with this plugin. Their `subagent_type` may carry the plugin's prefix (for example
+Seven agents ship with this plugin. Their `subagent_type` may carry the plugin's prefix (for example
 `ui-review:uir-newcomer`); use the names exactly as your agent list shows them. Each persona agent is a role. You
 make it a person in **`PERSONAS.md`**, which you write for this product in preflight.
 
@@ -51,6 +51,9 @@ make it a person in **`PERSONAS.md`**, which you write for this product in prefl
 | `uir-scale-user` | Has used it for months with a lot of data, organising and finding things | Screenshots, plus live checks you run | Lists, search, editing, settings, **navigation everywhere** |
 | `uir-keeper` | Make sure the fixes don't destroy what works | Every screenshot | Nothing; defends a keep list |
 | `uir-provocateur` | Radical fixes; may break rules, always labelled | The verified ledger | Nothing; provokes |
+| `uir-ai-checker` | Find the tells that the product was made by AI, and how to fix each | Every screenshot, its copy, and the source for code tells | Nothing; prompted **once** |
+
+The AI Checker runs in round 1 only, in every mode, and takes no part in the checking rounds.
 
 In a `--light` run the Newcomer also reads the `side-door__` shots and the Scale User also reads the `power-user__`
 shots.
@@ -68,7 +71,7 @@ did.
 ```
 <run folder>/
   BRIEF.md  RULES.md  PERSONAS.md  screens.json  agents.md
-  round-1/<persona>.md      ledger.md      provocations.md
+  round-1/<persona>.md      ledger.md      ai-tells.md      provocations.md
   proposals-v1.md  check-1/<persona>.md
   proposals-v2.md  check-2/<persona>.md
   proposals-v3.md  check-3/<persona>.md
@@ -108,7 +111,7 @@ Templates and formats: `references/formats.md`, `references/modes.md`, `referenc
      resolves, install it into a cache folder, never into the project:
      `npm install --prefix "$HOME/.cache/ui-review" playwright` and then
      `npx --prefix "$HOME/.cache/ui-review" playwright install chromium`. The script finds that folder by itself.
-2. **Agent types exist.** The six `uir-*` agents (three in `--light`) must be available as `subagent_type`s. If they
+2. **Agent types exist.** The seven `uir-*` agents (four in `--light`) must be available as `subagent_type`s. If they
    aren't, stop and say the plugin's agents aren't loaded: the user should check `/plugin` and restart.
 3. **Learn the product.** Read the README, the project's instruction files (`CLAUDE.md`, `AGENTS.md`,
    `CONTRIBUTING.md`), any feature list, and the router or page directory. Write down in one paragraph what the
@@ -187,6 +190,8 @@ In **one message**, launch the reviewers that don't conflict over the browser, e
   `__BASE_URL__` with the app's base URL, and run it with `browser_run_code_unsafe { code }`. Then give the agent
   `BRIEF.md`, `PERSONAS.md`, `formats.md`, the screenshot folder and its start URL. **Don't give it RULES.md.**
   (`--light`: its task also hands it the `side-door__` screens to read after the walk.)
+- `uir-ai-checker`: give it `BRIEF.md`, `RULES.md`, `PERSONAS.md`, `formats.md`, the screenshot folder and the
+  project root. Tell it this is its only prompt. It can run alongside the walkers because it never touches the browser.
 
 When the Newcomer returns (not in `--light`):
 - note any failed requests or console errors that turned up during its walk (`browser_console_messages`,
@@ -218,6 +223,11 @@ Each finding becomes one of:
 - **ARTIFACT**, with the reason. It goes to the report's excluded table and nowhere else;
 - **UNVERIFIED**, kept only if it's a blocker, and flagged.
 
+The AI Checker's tells go through the same check, then into `ai-tells.md` rather than the ledger: each one VERIFIED
+(with its strength confirmed or lowered, and why) or excluded with the reason. Open every cited file and line for a
+code tell. Drop a tell that blames the product for data the review set up. If a tell is also a persona's finding,
+cross-reference the F-ID. Its "hand-made" list goes under the tells, unchanged.
+
 Then merge duplicates across reviewers into `ledger.md` (`F-01…`, format in `formats.md`). When reviewers disagree
 on severity, take the highest and say why. Put the Keeper's list under the ledger, unchanged, as the keep list. Note
 any keep item a verified finding contradicts.
@@ -247,6 +257,9 @@ whole **directions**; see `modes.md`.
   keeps its `RULE-BREAK` label in the proposal. Never quietly sand a break down into compliance; if you tone one
   down, make it a separate proposal.
 - Name every keep item a proposal puts at risk, with its mitigation.
+- You may take a verified AI tell's fix in as a proposal (`Origin: AI-n`), and should when it's `strong` and the fix
+  is visible. From then on it's voted on like any other proposal. The AI Checker doesn't vote; a tell's fix that
+  addresses no persona's finding enters the plan on the Keeper's and the screens' owners' verdicts.
 
 ### Each round (n = 1, 2, 3)
 1. In **one message**, `SendMessage` to all five personas: Newcomer, Side Door, Power User, Scale User, Keeper. Give
@@ -286,7 +299,9 @@ and shares.
 
 1. Write `REPORT.md` from `references/report-template.md`, using the sections for the run's mode. Every "why" cites
    ledger IDs and the single best evidence file. Each plan item shows the persona × round verdict table. The report
-   says what the reviewers concluded and why; it doesn't argue for your own preferences.
+   says what the reviewers concluded and why; it doesn't argue for your own preferences. Include the **AI tells**
+   section: the verdict, the verified tells by strength with their fixes, which fixes became proposals, and the
+   hand-made list.
 2. Build the page from `references/report-page.md`: the plan with before/after pairs, diagrams of how the review ran
    and where the findings sit, the walkers' journeys, the verdicts, and the screenshots that prove each point.
 3. Serve it locally and open it in the Playwright browser at 375×812 and at 1280×800 (`report-page.md`, *Publishing*).
@@ -302,6 +317,7 @@ and shares.
     each; `--extreme`: the chosen direction in two sentences, then its first five changes);
   - how many proposals need their ruling (standard only);
   - how many findings were thrown out as artifacts;
+  - the AI Checker's verdict and its strong tells, one line each;
   - anything you changed in the project to run the review (`.gitignore`, `.mcp.json`, seeded data).
 
 ## Never
