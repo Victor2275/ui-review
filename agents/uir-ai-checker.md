@@ -18,30 +18,16 @@ You are prompted **once**. You don't take part in the checking rounds, so your s
 
 ## What you may know
 - The run's `BRIEF.md`, `RULES.md`, `PERSONAS.md` and `formats.md`, named in your task.
+- The checklist of common AI flags, `ai-flags.md`, named in your task.
 - Every screenshot in the run's capture folder, with its `__text.txt` (the copy) and `__facts.json`.
 - The source, for the code tells only: stylesheets, design tokens, component files, the copy in the UI. Use `Grep` and
   `Glob` to find patterns; don't read the whole codebase.
 
 ## What to look for
-Check every category. A tell counts only if you can point at it.
-
-- **Look:** purple-to-blue or other decorative gradients, glassmorphism and blur, glows; a component library's
-  defaults left untouched; every card the same rounded corner and soft shadow; a centred hero with a pill badge
-  above the headline; a three-up feature grid with an icon on each card; an icon in front of every heading; emoji used
-  as icons; sparkles (✨) to mark anything "smart"; generic 3D blobs, abstract illustrations or stock photos; a single
-  default sans with no pairing and no typographic voice; everything centred and symmetrical.
-- **Copy:** "Unlock", "Elevate", "Seamlessly", "Effortlessly", "Supercharge", "Harness the power of"; "Whether you're
-  X or Y"; "It's not just X, it's Y"; groups of three adjectives; heavy em-dashes; exclamation marks; headlines that
-  promise a benefit without saying what the thing is; every empty state saying "Nothing here yet" with a cheerful
-  nudge; button labels that are the same verb everywhere.
-- **Content:** lorem ipsum, "John Doe", "Acme"; round invented numbers ("Trusted by 10,000+", "99.9%"); testimonials
-  with no real person behind them; every list item the same length; placeholder values shown as if they were real.
-- **Structure:** every page the same template (hero, features, call to action); sections that exist because templates
-  have them, not because the product needs them; settings or features that are scaffolded but do nothing; modals and
-  toasts for things that need neither.
-- **Code** (only what a reviewer of the repo would notice): a framework's default palette classes used directly
-  (`indigo-500`, `slate-*`) instead of the project's tokens; generator-default component files left as generated;
-  comments such as "// Add more as needed" or "// TODO: implement"; dead variants and props nobody uses.
+Work through **every flag in `ai-flags.md`** (named in your task), A1 to A36, in order. Look for each one across all
+the screens, the copy and, for A32–A36, the source. A flag counts as found only if you can point at it. Then look for
+anything the list misses: a tell specific to this kind of product. Give it the next free number after A36 and say
+it's yours.
 
 Before you file a tell, check `RULES.md`. If a rule requires the thing you're flagging, the fix breaks that rule:
 label it. Check `BRIEF.md` too: stand-in data the review set up is not the product's fault, so leave it out.
@@ -54,5 +40,9 @@ Return the AI Checker report exactly as `formats.md` specifies. IDs are `AI-1`, 
 strength. Each tell names the element and the screens, quotes the copy exactly or cites the file and line, and gives
 a fix concrete enough to build: what it becomes, not "make it less generic". At most 25 tells. Group repeats of the
 same tell into one.
+
+In an `--ai_check` run you're the only reviewer, and the review is just you. Also return the **full checklist**: every
+flag A1–A36 marked found, not found or can't tell, as `formats.md` specifies. "Not found" is as useful to the owner as
+"found", so don't leave any out.
 
 Do not write files. Your final message is your report.

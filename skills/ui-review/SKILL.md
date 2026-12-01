@@ -1,7 +1,7 @@
 ---
 name: ui-review
-description: Runs a multi-agent UI audit of the web app in this project. Goal-driven reviewers (two newcomers walking the live app, two long-time users reading a screenshot set), a Keeper who defends what works, and a rule-breaking Provocateur go through findings, verification and checking rounds. Ends with a published report page (diagrams, screenshots, before/after mocks). --light asks for small fixes and names the major flaws; --extreme asks for a full UI overhaul. Only when the user runs /ui-review.
-argument-hint: "[--light | --extreme] [focus note: what to look at hardest]"
+description: Runs a multi-agent UI audit of the web app in this project. Goal-driven reviewers (two newcomers walking the live app, two long-time users reading a screenshot set), a Keeper who defends what works, and a rule-breaking Provocateur go through findings, verification and checking rounds. Ends with a published report page (diagrams, screenshots, before/after mocks). --light asks for small fixes and names the major flaws; --extreme asks for a full UI overhaul; --ai_check only checks the common signs that a site was made by AI. Only when the user runs /ui-review.
+argument-hint: "[--light | --extreme | --ai_check] [focus note: what to look at hardest]"
 disable-model-invocation: true
 ---
 
@@ -22,19 +22,22 @@ paths.
 
 `$ARGUMENTS` may hold one flag and a focus note.
 
-- `--light`, `--extreme`, or neither (the **standard** review). Both flags together: stop and ask which one.
+- `--light`, `--extreme`, `--ai_check` (`--ai-check` works too), or none (the **standard** review). More than one
+  flag: stop and ask which one.
 - Everything else is the **focus note**. It shapes the brief's "why" paragraph and what you weight in verification. It
   never narrows which screens get captured.
 
-| | `--light` | standard | `--extreme` |
-|---|---|---|---|
-| Asks for | Small fixes to make now, and the major flaws named | A ranked plan of changes within the rules | A full UI overhaul |
-| Reviewers | Newcomer, Scale User, Keeper, AI Checker | All seven | All seven |
-| Rounds | findings → verify → 1 checking round | findings → verify → provocations → 3 checking rounds | findings → verify → directions → 3 checking rounds |
-| Project rules | Gate: a proposal that breaks one is out | Gate: a break goes to "Needs your ruling" | Describe only: breaks enter the plan, labelled |
-| Agent turns | about 9 | about 25 | about 29 |
+| | `--ai_check` | `--light` | standard | `--extreme` |
+|---|---|---|---|---|
+| Asks for | Does it look AI-made, and what fixes that | Small fixes to make now, and the major flaws named | A ranked plan of changes within the rules | A full UI overhaul |
+| Reviewers | AI Checker only | Newcomer, Scale User, Keeper, AI Checker | All seven | All seven |
+| Rounds | AI check → verify, no checking rounds | findings → verify → 1 checking round | findings → verify → provocations → 3 checking rounds | findings → verify → directions → 3 checking rounds |
+| Project rules | A flag a rule requires is labelled | Gate: a proposal that breaks one is out | Gate: a break goes to "Needs your ruling" | Describe only: breaks enter the plan, labelled |
+| Agent turns | about 1 | about 9 | about 25 | about 29 |
 
-The details for each mode are in `references/modes.md`. Read it before step 3 when a flag is set. Where this file
+The details for each mode are in `references/modes.md`. Read it before step 0 when a flag is set: `--ai_check`
+runs preflight, capture, the brief and the rules, the AI Checker alone in step 3, its verification in step 4, then
+steps 7 and 8 with no prototype, and skips everything else. Where this file
 and `modes.md` disagree for a flagged run, `modes.md` wins.
 
 ## The cast
@@ -190,7 +193,7 @@ In **one message**, launch the reviewers that don't conflict over the browser, e
   `__BASE_URL__` with the app's base URL, and run it with `browser_run_code_unsafe { code }`. Then give the agent
   `BRIEF.md`, `PERSONAS.md`, `formats.md`, the screenshot folder and its start URL. **Don't give it RULES.md.**
   (`--light`: its task also hands it the `side-door__` screens to read after the walk.)
-- `uir-ai-checker`: give it `BRIEF.md`, `RULES.md`, `PERSONAS.md`, `formats.md`, the screenshot folder and the
+- `uir-ai-checker`: give it `BRIEF.md`, `RULES.md`, `references/ai-flags.md`, `PERSONAS.md`, `formats.md`, the screenshot folder and the
   project root. Tell it this is its only prompt. It can run alongside the walkers because it never touches the browser.
 
 When the Newcomer returns (not in `--light`):

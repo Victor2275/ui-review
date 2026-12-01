@@ -8,6 +8,7 @@ prove it, and before/after pairs of the changes.
 /ui-review                      a ranked plan of changes, within your project's rules
 /ui-review --light              small fixes to make now, and the major flaws named
 /ui-review --extreme            a full UI overhaul: nothing is off limits
+/ui-review --ai_check           only check the 36 common signs that a site was made by AI, and how to fix them
 /ui-review checkout feels slow  any mode takes a focus note
 ```
 
@@ -67,7 +68,9 @@ reload once). If your project has no Playwright, it installs one under `~/.cache
 | Your project's rules | A fix that breaks one is out | A break waits for your ruling | Breaks go in the plan, labelled |
 | Agent turns | about 9 | about 25 | about 29 |
 
-A standard or extreme run is big: many agent turns, a lot of them reading images. Use `--light` for a quick pass.
+A standard or extreme run is big: many agent turns, a lot of them reading images. Use `--light` for a quick pass,
+or `--ai_check` for one reviewer that checks the 36 common AI flags (`skills/ui-review/references/ai-flags.md`): it
+marks each found or not, ranks the fixes, and publishes a short report with a verdict and the evidence.
 
 ## What it writes into your project
 

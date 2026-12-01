@@ -1,6 +1,6 @@
 {
   "name": "ui-review",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "A multi-agent UI audit for any web app: newcomers walk the live app, long-time users read a screenshot set, a Keeper defends what works and a Provocateur breaks the rules on purpose. Ends with a published report page: a clickable mock of the fixed app, diagrams, screenshots and before/after pairs. --light for small fixes, --extreme for a full overhaul.",
   "author": {
     "name": "Victor2275",

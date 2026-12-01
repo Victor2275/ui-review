@@ -78,7 +78,8 @@ Anything the shots or the walk couldn't show you.
 3–5 sentences, ending with one verdict: `READS AS HAND-MADE`, `SOME TELLS` or `READS AS AI-MADE`.
 
 ## Tells                    (at most 25, strongest first)
-| ID | Category | Tell | Screens | Evidence | Strength | Why it reads as AI | Fix | Label |
+| ID | Flag | Category | Tell | Screens | Evidence | Strength | Why it reads as AI | Fix | Label |
+- Flag: the checklist number in `ai-flags.md` (`A7`), or the next number after A36 for a tell the list misses.
 - Category: look, copy, content, structure or code.
 - Evidence: a capture filename, quoted copy from a `__text.txt`, or `file:line` for a code tell.
 - Strength: `strong` (anyone would say "AI made this" on sight), `moderate` (a designer would notice), `faint`
@@ -88,6 +89,11 @@ Anything the shots or the walk couldn't show you.
 
 ## What reads as hand-made
 | Screen | What | Why it's clearly deliberate | Evidence |
+
+## Checklist               (--ai_check only: every flag, A1–A36, in order)
+| Flag | Status | Evidence or where you looked | Tell |
+- Status: `found`, `not found` or `can't tell` (say why: the screen wasn't captured, the source isn't readable).
+- Tell: the AI-ID that covers a found flag.
 
 ## What I could not judge
 ```

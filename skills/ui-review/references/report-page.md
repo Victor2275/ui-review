@@ -40,7 +40,15 @@ to a ledger F-ID, a proposal P-ID or a reviewer file, the same as in `REPORT.md`
 
 ## Sections, in order
 
-Sections marked *(standard)*, *(light)* or *(extreme)* appear only in that mode. The rest appear in every mode.
+Sections marked *(standard)*, *(light)* or *(extreme)* appear only in that mode. The rest appear in every mode,
+except in `--ai_check`.
+
+**An `--ai_check` page** is shorter and has no prototype. It holds, in order: the header; **the verdict** as a large
+badge with the count of flags found; **the checklist** as a grid of all 36 flags grouped by category, each cell found
+(with its strength), not found or can't tell, and tapping a found cell scrolls to its tell; **the fixes**, ranked, each
+with the flags it clears; **the tells**, one card per strong or moderate tell with its screenshot crop (or code
+excerpt), quoted copy, why it reads as AI and the fix, plus a small before/after mock for up to five strong visual
+tells; the faint tells as a compact list; **what reads as hand-made**, with thumbnails; excluded tells; files.
 
 1. **Header:** the run, date, branch @ SHA, a mode badge (light, standard or extreme) and the mode's one-line ask.
 2. **The short version:** the same 5–8 sentences as `REPORT.md`.

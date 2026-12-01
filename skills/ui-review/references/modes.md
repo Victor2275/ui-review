@@ -107,3 +107,35 @@ strongest findings, if the Provocateur's directions all ignore a blocker cluster
 The page adds a **direction sheet** for the chosen direction (palette swatches, type specimens, the key components
 drawn), a **navigation map** before and after, and up to 10 before/after screen mocks in the new direction. See
 `report-page.md`.
+
+---
+
+## `--ai_check`: the common AI flags, and nothing else
+
+**The ask:** "Does this look like AI made it, and what would fix that?" A quick, cheap pass: one reviewer, no
+personas, no checking rounds, no prototype. `--ai_check` (or `--ai-check`) can't be combined with another flag.
+
+### What runs
+- **Preflight** as usual, with two cuts. Check only for the `uir-ai-checker` agent. Use a regular device only if the
+  project already has a way to make one (seed scripts, fixtures, a demo account); don't ask the user for data, and
+  capture the newcomer screens alone if there's none. Skip `PERSONAS.md`, but still give every screen an owner in `screens.json`.
+- **Capture** and the capture check as usual. Every screen is in scope, because AI flags hide on the screens nobody
+  looks at twice (settings, empty states, the 404 page, the footer).
+- **Brief and rules** as usual. The rules matter: a flag a rule requires is labelled, not "fixed" behind the owner's
+  back.
+- **The AI Checker**, prompted once, with `ai-flags.md`, in `--ai_check` mode: it returns the full checklist as well
+  as its tells.
+- **Verification**: every found flag and every tell, as in a standard run, into `ai-tells.md`. Check the "not found"
+  marks too, at least on the landing page and the main screen: a flag the checker missed is worse than one it
+  overcalled. Correct the checklist where you disagree, and say so.
+- **The report**: `REPORT.md` from the AI_CHECK block of `report-template.md`, and the page with the *(ai_check)*
+  sections of `report-page.md`. No prototype, and no plan beyond the fixes.
+
+### Ranking
+Fixes are ranked by strength (strong, moderate, faint), then by how many screens the tell appears on, then by cost (a
+cheaper fix first). Group fixes that share one change, such as one token swap that clears A1, A3 and A13 at once,
+into a single fix and say which flags it clears.
+
+### Closing reply
+The verdict, how many of the 36 flags were found, the strong tells one line each, and the three fixes that clear the
+most flags.

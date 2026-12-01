@@ -12,6 +12,7 @@ Sections by mode:
 - standard: everything below except the two mode blocks.
 - --light: "The short version", then the LIGHT block in place of "The plan" and "Needs your ruling", then Keep list
   through the end. One checking round, so the verdict tables have one column.
+- --ai_check: the header line, the AI_CHECK block, "AI tells", "Excluded findings". Nothing else.
 - --extreme: "The short version", then the EXTREME block, then "The plan" (grouped by phase, rule breaks included and
   labelled), then Keep list through the end. No "Needs your ruling".
 -->
@@ -31,6 +32,23 @@ Sections by mode:
 | # | Screen | Fix | Fixes | Severity | Verdicts |
 |---|---|---|---|---|---|
 <!-- /LIGHT -->
+
+<!-- AI_CHECK -->
+<!-- --ai_check runs use this block, then "AI tells" and "Excluded findings" below, and nothing else. -->
+## The verdict
+**{READS AS HAND-MADE | SOME TELLS | READS AS AI-MADE}.** {n} of 36 common flags found ({n} strong, {n} moderate,
+{n} faint). {Two or three sentences: what gives it away most, and what already reads as made on purpose.}
+
+## Fixes, in order
+| # | Fix | Clears | Strength | Screens | Cost |
+|---|---|---|---|---|---|
+*"Clears" lists the flags (A-numbers) and the AI-IDs.*
+
+## The checklist
+| Flag | Status | Evidence | AI-ID |
+|---|---|---|---|
+*Corrections the session made to the checker's marks are noted under the table.*
+<!-- /AI_CHECK -->
 
 <!-- EXTREME -->
 ## The direction
